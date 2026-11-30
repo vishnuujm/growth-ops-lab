@@ -5,7 +5,7 @@ What it does: receive the form → score it → save to HubSpot → reply to the
 Never write real addresses or passwords into this file. `<...>` marks a value you paste into Make only.
 
 ```
-1 Webhook ─► 2 HTTP: score ─► 3 HubSpot: save contact ─► 4 Webhook response ─► 5 Router ─(grade A)─► 6 HTTP: Slack
+1 Webhook ─► 2 HTTP: score ─► 3 HubSpot: save contact ─► 4 Webhook response ─► filter (grade A) ─► 5 HTTP: Slack
 ```
 
 ## 1 · Webhooks → Custom webhook
@@ -23,8 +23,9 @@ Already created (`lead-intake`).
 | Parse response | Yes |
 
 Body fields (name on the left, the matching webhook item on the right):
-`email`, `first_name`, `last_name`, `company`, `company_size`, `role`, `use_case`, `timeline`, `source`,
-`utm_source`, `utm_medium`, `utm_campaign`, `gclid`, `fbclid`, `page_url`, `is_demo`.
+`email`, `first_name`, `last_name`, `company`, `company_size`, `role`, `use_case`, `timeline`, `source`.
+
+The function also accepts `utm_source`, `utm_medium`, `utm_campaign`, `gclid`, `fbclid`, `page_url` and `is_demo`; the current form does not send them.
 
 Form-style fields are used instead of hand-written JSON, so quotes or line breaks in a message cannot break the request.
 
@@ -54,10 +55,10 @@ Error handler: right-click this module → Add error handler → **Resume**. A H
 | Header | `Content-Type` = `text/html` |
 | Body | `<meta http-equiv="refresh" content="0;url=https://vishnuujm.github.io/growth-ops-lab/thanks.html">Thanks!` |
 
-## 5 · Router
-One route, filter label "Grade A": `tier` from step 2, **Text: Equal to**, `A`.
+## Filter · Grade A
+Set on the line between step 4 and step 5 (no Router): `tier` from step 2, **Text: Equal to**, `A`.
 
-## 6 · HTTP → Make a request (Slack)
+## 5 · HTTP → Make a request (Slack)
 
 | Setting | Value |
 |---|---|
